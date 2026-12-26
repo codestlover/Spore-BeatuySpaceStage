@@ -9,7 +9,7 @@ open fire at once, the sky turns red over any planet at war, and a new colony to
 colour. Everything is built on the game's own systems: its behaviour trees, relation events, voice lines, effects and
 interface art.
 
-Current version: **1.3.2**. Download `BeatuySpaceStage.sporemod` from the [Releases](../../releases) page.
+Current version: **1.3.4**. Download `BeatuySpaceStage.sporemod` from the [Releases](../../releases) page.
 
 ## What it changes
 
@@ -428,8 +428,8 @@ game's own terms: the escort is "allies", refusals reuse the game's own text, an
 **Manual installation.** Copy the two separate release files by hand. They are identical to the ones inside the
 installer:
 - `BeatuySpaceStage.dll` into `Spore ModAPI Launcher Kit/mLibs/`;
-- `BeatuySpaceStage.package` into `SPORE Galactic Adventures/Data/` (in Steam's copy, into `DataEP1/` in the game's
-  folder).
+- `BeatuySpaceStage.package` into `SPORE Galactic Adventures/Data/` (in GOG's and Steam's copies, into `DataEP1/` in
+  the game's folder).
 
 **Removing the mod.** Use **Spore ModAPI Easy Uninstaller → Beatuy!SpaceStage**, or delete both files.
 - A game without the mod skips the saved escort orders and loads the save normally.
@@ -439,11 +439,17 @@ installer:
 ## Compatibility
 
 **The game build.** The mod checks the game before it changes anything.
-- It runs only on two executables of one game build, dated 30 September 2024 (PE timestamp `1727737552`). The build
-  carries the Galactic Adventures "march2017" code, which the Launcher starts.
-  - The game's `SporeApp_ModAPIFix.exe`, image size 26,271,744 bytes.
-  - The `SporeApp.exe` of Steam's copy of the game, image size 26,443,776 bytes. Steam wraps the same build in its own
-    loader (SteamStub), which adds a section to the image and decrypts the game's code when the game starts.
+- It runs only on version 3.1.0.29 (October 2024) of Galactic Adventures, one game build dated 30 September 2024 (PE
+  timestamp `1727737552`), whichever store it comes from.
+  - **GOG**: the `SporeApp.exe` of the current GOG download, image size 26,271,744 bytes. It is the same file as
+    `SporeApp_ModAPIFix.exe` below (SHA-256
+    `dc04aee5a3debc3f1ad4c1a937460e99a29b9bd3bc285008be83615dd5e59a37`), so everything checked with one holds
+    for the other.
+  - **EA app and Origin**: `SporeApp_ModAPIFix.exe`, which the Launcher Kit runs in place of the game's own executable.
+  - **Steam**: `SporeApp.exe`, image size 26,443,776 bytes. Steam wraps the same build in its own loader (SteamStub),
+    which adds a section to the image and decrypts the game's code when the game starts.
+- The older version 3.1.0.22 (March 2017) from GOG or Steam is not supported: update the game first. Neither is the
+  disc version. **Spore ModAPI Easy Uninstaller** shows the version of your copy in its bottom left corner.
 - It then compares the first bytes of the game functions it calls and of the game data and code it reads or patches
   with the bytes it expects there.
 - It handles the game being loaded at any address. On Windows, address space layout randomization (ASLR) loads the

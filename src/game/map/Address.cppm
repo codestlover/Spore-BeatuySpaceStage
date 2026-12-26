@@ -15,8 +15,9 @@ import beatuy.game.memory;
 export namespace map {
 enum class Kind : uint8_t { Checked, Hooked, Slot };
 
-// The game's SporeApp_ModAPIFix.exe. Steam's SporeApp.exe is the same link wrapped in SteamStub: the same timestamp,
-// with SteamStub's .bind section on top of the image.
+// The Launcher Kit's SporeApp_ModAPIFix.exe and GOG's SporeApp.exe: the same file, version 3.1.0.29 (October 2024).
+// Steam's SporeApp.exe is the same link wrapped in SteamStub: the same timestamp, with SteamStub's .bind section on
+// top of the image.
 inline constexpr uint32_t imageSize = 26271744, steamImageSize = 26443776, timestamp = 1727737552;
 
 template <class FunctionPointer>
